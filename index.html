@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder</title>
+  <meta name="description" content="Build a resume with 10 templates and save it as a PDF. Your data stays in your browser.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="templates.css">
+  <style id="pageStyle"></style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Resume Builder</h1>
+    <div class="actions">
+      <button type="button" id="sampleBtn">Load sample</button>
+      <button type="button" id="exportBtn">Backup data</button>
+      <button type="button" id="importBtn">Restore data</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <button type="button" id="clearBtn" class="danger">Clear all</button>
+      <button type="button" id="pdfBtn" class="primary">Download PDF</button>
+    </div>
+  </header>
+
+  <div class="mobile-switch">
+    <button type="button" data-view="edit" class="active">Edit</button>
+    <button type="button" data-view="preview">Preview</button>
+  </div>
+
+  <main class="layout" data-view="edit">
+    <section class="editor">
+      <nav class="tabs" id="tabs" aria-label="Resume sections"></nav>
+      <form id="form" autocomplete="on" novalidate></form>
+      <div class="step-nav">
+        <button type="button" id="prevBtn">Back</button>
+        <span id="status" role="status"></span>
+        <button type="button" id="nextBtn" class="primary">Next</button>
+      </div>
+    </section>
+
+    <section class="preview">
+      <div class="toolbar">
+        <label>Format <select id="templateSelect"></select></label>
+        <label>Color <input type="color" id="accent"></label>
+        <label>Text size
+          <select id="fontSize">
+            <option value="9.5">Small</option>
+            <option value="10.5">Medium</option>
+            <option value="11.5">Large</option>
+          </select>
+        </label>
+        <label>Paper
+          <select id="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select>
+        </label>
+        <span id="pageInfo"></span>
+      </div>
+      <div class="gallery" id="gallery" aria-label="Choose a resume format"></div>
+      <div class="stage" id="stage">
+        <div class="scaler" id="scaler">
+          <article class="resume" id="resume"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
